@@ -893,6 +893,9 @@
         "itemStateChecked": "spuntato",
         "tickedSection": "Spuntati",
         "itemBackToast": "«{{name}}» è di nuovo nella lista.",
+        "tickWaiting": "Non ancora inviato - in attesa di connessione",
+        "ticksNotSaved": "Non ripreso dalla spesa offline: {{names}}. Controlla la lista.",
+        "tickItemGone": "Qualcosa che hai spuntato offline non è più nella lista.",
         "itemStateOpen": "non spuntato",
         "itemAddedToast": "«{{name}}» aggiunto in «{{category}}».",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - aggiornato al: {{time}}",
         "pageTitle": "Sei offline",
         "pageDescription": "Questa pagina ha bisogno di una connessione. Appena il dispositivo torna online, si carica da sola.",
-        "snapshot": "Nessuna connessione al server - dati salvati, sola lettura",
+        "snapshot": "Nessuna connessione al server - dati salvati",
         "unreachableBody": "Yuvomi non è raggiungibile in questo momento. Controlla che il dispositivo sia in rete e che il server sia attivo, poi riprova."
     },
     "emptyHint": {

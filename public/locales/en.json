@@ -893,6 +893,9 @@
         "itemStateChecked": "checked off",
         "tickedSection": "Checked off",
         "itemBackToast": "\"{{name}}\" is back on the list.",
+        "tickWaiting": "Not sent yet - waiting for a connection",
+        "ticksNotSaved": "Not carried over from your offline shopping: {{names}}. Please check the list.",
+        "tickItemGone": "Something you ticked while offline is no longer on the list.",
         "itemStateOpen": "not checked off",
         "itemAddedToast": "\"{{name}}\" added under \"{{category}}\".",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - as of: {{time}}",
         "pageTitle": "You are offline",
         "pageDescription": "This page needs a connection. As soon as your device is back online, it loads by itself.",
-        "snapshot": "No connection to the server - saved data, read-only",
+        "snapshot": "No connection to the server - saved data",
         "unreachableBody": "Yuvomi cannot be reached right now. Check that your device is online and the server is running, then try again."
     },
     "shortcuts": {

@@ -14,16 +14,20 @@ import { priceReadText, itemPriceCents } from '../prices.ts';
 import { readOnly } from '../access.ts';
 import { estimatedPrice } from './summary.ts';
 import { deferredReveal } from '/utils/swipe-reveal.ts';
+import { isTickWaiting } from '/utils/shopping-outbox.ts';
 import type { ShoppingPriceItem, ShoppingItem } from '../types.ts';
 
 /**
  * Dezente Inline-Indikatoren (Progressive Disclosure): zeigen an, dass ein
  * Artikel zusätzliche Details (Link/Notiz) trägt, ohne die Zeile zu überladen.
  * Rein visuell (aria-hidden) — der Zugang läuft über den beschrifteten Details-Button.
+ * Die Wolke dagegen traegt ihr Wort: der Haken wartet auf eine Verbindung, und das
+ * steht sonst nirgends.
  */
 export function renderItemMeta(item: ShoppingItem): Markup {
-  if (!item.url && !item.notes) return nothing;
-  return html`<span class="item-meta">${item.url ? html`<i data-lucide="link" class="item-meta__icon" aria-hidden="true"></i>` : nothing}${item.notes ? html`<i data-lucide="sticky-note" class="item-meta__icon" aria-hidden="true"></i>` : nothing}</span>`;
+  const waiting = isTickWaiting(item.id, state.currentUserId);
+  if (!item.url && !item.notes && !waiting) return nothing;
+  return html`<span class="item-meta">${waiting ? html`<i data-lucide="cloud-off" class="item-meta__icon" data-tick-waiting aria-hidden="true"></i><span class="sr-only">${t('shopping.tickWaiting')}</span>` : nothing}${item.url ? html`<i data-lucide="link" class="item-meta__icon" aria-hidden="true"></i>` : nothing}${item.notes ? html`<i data-lucide="sticky-note" class="item-meta__icon" aria-hidden="true"></i>` : nothing}</span>`;
 }
 
 // Wie viele Tags eine Zeile zeigt, bevor sie zusammenfasst - wie auf den

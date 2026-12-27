@@ -2,6 +2,7 @@
  * Part of the shopping page; the entry and the order of the layers: shopping/index.ts.
  */
 
+import { notedTicks, removeTickOf, waitingTicks } from '/utils/shopping-outbox.ts';
 import { shopState, state } from './state.ts';
 import type { ShoppingItem } from './types.ts';
 
@@ -22,7 +23,9 @@ import type { ShoppingItem } from './types.ts';
  *
  * Vier Regeln, mehr nicht:
  *   - Antippen setzt die Absicht.
- *   - Scheitert der Schreibvorgang, faellt sie. Sie war nie wahr.
+ *   - Scheitert der Schreibvorgang, faellt sie. Sie war nie wahr. Kam gar keine
+ *     Antwort, WARTET sie: der Tipp liegt in utils/shopping-outbox.ts und geht
+ *     hinaus, sobald der Server wieder da ist.
  *   - Traegt eine Ladeantwort den gewollten Wert, faellt sie. Sie ist erfuellt.
  *   - Gelingt der Schreibvorgang und sagt eine SPAETER begonnene Antwort etwas
  *     anderes, faellt sie auch: der Server hat sie gesehen und seither
@@ -41,7 +44,7 @@ import type { ShoppingItem } from './types.ts';
  * Buchungsquittung des Zaehlers: was beim Setzen gebucht wurde, damit das
  * Zuruecknehmen exakt dasselbe abzieht.
  */
-export const intents = new Map<number, { value: boolean | number; seq: number; listId: number | null; delta: number }>();
+export const intents = new Map<number, { value: boolean | number; seq: number; listId: number | null; delta: number; waits?: boolean }>();
 /**
  * Artikel, die lokal schon weg sind, deren Loeschung der Server aber noch nicht
  * in jeder Antwort widerspiegelt: Id -> { listId, checked, removedAt } fuer das
@@ -202,7 +205,11 @@ export function settleIntents(items: ShoppingItem[], listId: number, { fromCache
     // Ueberholt: der Server hat diesen Artikel bestaetigt, und DIESE Antwort
     // begann danach - was sie sagt, ist juenger als die eigene Bearbeitung.
     const bestaetigt = settledAt.get(item.id);
-    const ueberholt = bestaetigt != null && bestaetigt < startedAt;
+    // Ein wartender Tipp ist nie ueberholt: der Server hat IHN noch nicht
+    // gesehen, bestaetigt war ein frueherer. Ueber ihn entscheidet der Abgleich.
+    const wartet = waitingTicks(state.currentUserId).some((e) => e.item === item.id);
+    const ueberholt = !wartet && bestaetigt != null && bestaetigt < startedAt;
+    if (erfuellt && wartet) removeTickOf(item.id, state.currentUserId);
     if (erfuellt || ueberholt) intents.delete(item.id);
   }
 }
@@ -214,3 +221,30 @@ export function settleIntents(items: ShoppingItem[], listId: number, { fromCache
  * umstellt.
  */
 export const heldRows = new Map<number, boolean>();
+
+/**
+ * Absichten ohne eigenen Tipp im Speicher und ohne laufende Anfrage fallen lassen,
+ * und die wartenden gleich mit: `restoreWaitingIntents` setzt sie nach dem Laden
+ * neu - mit einer Buchung, die zum frisch geladenen Zaehler passt. Beim
+ * Seitenaufbau, denn der Abgleich kann gelaufen sein, waehrend die Seite zu war,
+ * oder jemand anderes ist angemeldet.
+ */
+export function dropWaitingIntents() {
+  const waiting = new Set(waitingTicks(state.currentUserId).map((e) => e.item));
+  const noted = new Set(notedTicks(state.currentUserId).map((e) => e.item));
+  for (const [id, intent] of intents) if (intent.waits && (waiting.has(id) || !noted.has(id))) intents.delete(id);
+}
+
+/** Die wartenden Tipps dieser Liste ueber den geladenen Stand legen. @returns die neuen Buchungen */
+export function restoreWaitingIntents(listId: number): number {
+  let booked = 0;
+  for (const tick of waitingTicks(state.currentUserId)) {
+    if (tick.list !== listId || intents.has(tick.item)) continue;
+    const item = state.items.find((i) => i.id === tick.item);
+    if (!item || Number(item.is_checked) === tick.value) continue;
+    const delta = tick.value ? 1 : -1;
+    intents.set(tick.item, { value: tick.value, seq: ++shopState._checkSeq, listId, delta, waits: true });
+    booked += delta;
+  }
+  return booked;
+}

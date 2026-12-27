@@ -10,6 +10,7 @@ import { draw } from '/utils/lit-draw.ts';
 import { renderKitchenTabsBar, setKitchenTabsTrailing } from '/utils/kitchen-tabs.ts';
 import { findPageFab } from '/utils/fab.ts';
 import { shopState, shopHooks, state } from './state.ts';
+import { dropWaitingIntents } from './sync.ts';
 import { readOnly } from './access.ts';
 import { renderTabs, wireTabBar } from './views/tabs.ts';
 import { destroyItemSortables } from './views/reorder.ts';
@@ -33,6 +34,7 @@ import { openPantryTransfer } from './dialogs/pantry-transfer.ts';
 export async function render(container: HTMLElement, { user, signal: routeSignal = null }: { user?: { id?: number | null } | null; signal?: AbortSignal | null } = {}) {
   state.currentUserId = user?.id ?? null;
   shopState._routeSignal = routeSignal;
+  dropWaitingIntents();
   // Beim Verlassen gehen die Zieh-Instanzen mit (R20): SortableJS fuehrt sie in
   // einer eigenen Liste am Dokument und hielte die alte Liste sonst fest.
   routeSignal?.addEventListener('abort', destroyItemSortables, { once: true });

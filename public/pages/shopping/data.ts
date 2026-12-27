@@ -7,7 +7,7 @@ import { t } from '/i18n.js';
 import { clearBulkPill } from '/utils/bulk-pill.ts';
 import { showToast } from '/utils/toast-show.ts';
 import { shopState, shopHooks, state } from './state.ts';
-import { intents, pendingRemovals, settledAt, _appliedLoad, beginLoad, endLoad, removalHides, clearItems, checkedOf, settleIntents } from './sync.ts';
+import { intents, pendingRemovals, settledAt, _appliedLoad, beginLoad, endLoad, removalHides, clearItems, checkedOf, settleIntents, restoreWaitingIntents } from './sync.ts';
 import { loadTickedOpen, loadCollapsedCategories } from './storage.ts';
 import { renderTabs } from './views/tabs.ts';
 import { resetPillMachine } from './bulk.ts';
@@ -267,6 +267,7 @@ export async function loadItems(listId: number | null, { prefetched = null }: { 
     state.items = frisch;
     shopState._itemsListId = listId;
     settleIntents(state.items, listId!, { fromCache, startedAt });
+    updateListCounter(listId, 0, restoreWaitingIntents(listId!));
     state.activeList = data.list ?? null;
     // Dem Feed sagen, welchen Stand die Seite jetzt haelt: die Antwort traegt
     // die Laufnummer, zu der ihre Artikel gehoeren. Auch eine gecachte - sie

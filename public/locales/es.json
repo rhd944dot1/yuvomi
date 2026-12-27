@@ -893,6 +893,9 @@
         "itemStateChecked": "marcado",
         "tickedSection": "Marcados",
         "itemBackToast": "«{{name}}» vuelve a estar en la lista.",
+        "tickWaiting": "Aún sin enviar - esperando conexión",
+        "ticksNotSaved": "No se ha guardado de tu compra sin conexión: {{names}}. Revisa la lista.",
+        "tickItemGone": "Algo que marcaste sin conexión ya no está en la lista.",
         "itemStateOpen": "sin marcar",
         "itemAddedToast": "«{{name}}» añadido en «{{category}}».",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Sin conexión: datos del {{time}}",
         "pageTitle": "Estás sin conexión",
         "pageDescription": "Esta página necesita conexión. En cuanto tu dispositivo vuelva a estar en línea, se cargará sola.",
-        "snapshot": "Sin conexión con el servidor - datos guardados, solo lectura",
+        "snapshot": "Sin conexión con el servidor - datos guardados",
         "unreachableBody": "Yuvomi no está disponible en este momento. Comprueba que tu dispositivo tenga conexión y que el servidor esté funcionando, y vuelve a intentarlo."
     },
     "emptyHint": {

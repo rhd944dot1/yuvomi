@@ -969,6 +969,9 @@
         "itemStateChecked": "odškrtnuto",
         "tickedSection": "Odškrtnuto",
         "itemBackToast": "Položka „{{name}}“ je zpět na seznamu.",
+        "tickWaiting": "Zatím neodesláno - čeká na připojení",
+        "ticksNotSaved": "Z nákupu bez připojení se nepřevzalo: {{names}}. Zkontroluj prosím seznam.",
+        "tickItemGone": "Něco, co jsi odškrtl(a) offline, už na seznamu není.",
         "itemStateOpen": "neodškrtnuto",
         "itemAddedToast": "„{{name}}“ přidáno do „{{category}}“.",
         "moveReturned": {
@@ -4094,7 +4097,7 @@
         "staleData": "Offline - stav: {{time}}",
         "pageTitle": "Jsi offline",
         "pageDescription": "Tato stránka potřebuje připojení. Jakmile bude zařízení opět online, načte se sama.",
-        "snapshot": "Bez připojení k serveru - uložený stav, jen pro čtení",
+        "snapshot": "Bez připojení k serveru - uložený stav",
         "unreachableBody": "Yuvomi teď není dostupné. Zkontroluj, že je zařízení online a server běží, a zkus to znovu."
     },
     "onboarding": {

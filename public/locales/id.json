@@ -912,6 +912,9 @@
         "itemStateChecked": "dicentang",
         "tickedSection": "Sudah dicentang",
         "itemBackToast": "\"{{name}}\" kembali ada di daftar.",
+        "tickWaiting": "Belum terkirim - menunggu koneksi",
+        "ticksNotSaved": "Tidak terbawa dari belanja offline: {{names}}. Silakan periksa daftarnya.",
+        "tickItemGone": "Sesuatu yang Anda centang saat offline sudah tidak ada di daftar.",
         "itemStateOpen": "belum dicentang",
         "itemAddedToast": "\"{{name}}\" ditambahkan ke \"{{category}}\".",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - per: {{time}}",
         "pageTitle": "Kamu sedang offline",
         "pageDescription": "Halaman ini memerlukan koneksi. Begitu perangkatmu online lagi, halaman dimuat dengan sendirinya.",
-        "snapshot": "Tidak ada koneksi ke server - data tersimpan, hanya baca",
+        "snapshot": "Tidak ada koneksi ke server - data tersimpan",
         "unreachableBody": "Yuvomi sedang tidak dapat dijangkau. Periksa apakah perangkatmu terhubung ke jaringan dan server sedang berjalan, lalu coba lagi."
     },
     "emptyHint": {

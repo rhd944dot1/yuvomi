@@ -6,6 +6,7 @@ import { accountDocument } from './account-document.ts';
 import { syncPreferencesOnce, startSessionPolling, initPushAndReport } from './session-sync.ts';
 import { init as initReminders } from '/reminders.ts';
 import { rebuildNavigation, refreshCurrentRoute } from './ports.ts';
+import { sendWaitingTicks } from '/utils/shopping-ticks.ts';
 import { t } from '/i18n.js';
 
 /**
@@ -38,6 +39,7 @@ export const offlineSession = createOfflineSession({
       initPushAndReport();
     }
     rebuildNavigation();
+    sendTicksFromShell();
     refreshCurrentRoute();
   },
 });
@@ -70,7 +72,21 @@ function refreshOfflineBanner() {
   );
 }
 
+/**
+ * Haken, die im Laden ohne Netz gesetzt wurden, gehen hinaus, sobald der Server
+ * antwortet - auf jeder Seite, nicht erst im Einkauf. Solange die Sitzung
+ * ungeprueft ist, nicht: das naechste gepruefte Konto kann ein anderes sein.
+ */
+function sendTicksFromShell() {
+  const user = routerState.currentUser;
+  if (!user || offlineSession.isActive() || ['split_guest', 'display'].includes(user.access_scope)) return;
+  void sendWaitingTicks(user.id ?? null);
+}
+
 export function initOfflineBanner() {
+  window.addEventListener('online', sendTicksFromShell);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sendTicksFromShell(); });
+  sendTicksFromShell();
   window.addEventListener('online', refreshOfflineBanner);
   window.addEventListener('offline', refreshOfflineBanner);
   refreshOfflineBanner();

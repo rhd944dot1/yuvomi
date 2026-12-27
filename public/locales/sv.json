@@ -893,6 +893,9 @@
         "itemStateChecked": "avbockad",
         "tickedSection": "Avbockat",
         "itemBackToast": "”{{name}}” är tillbaka på listan.",
+        "tickWaiting": "Inte skickat än - väntar på anslutning",
+        "ticksNotSaved": "Följde inte med från handlingen utan nät: {{names}}. Kontrollera listan.",
+        "tickItemGone": "Något du bockade av offline finns inte längre på listan.",
         "itemStateOpen": "inte avbockad",
         "itemAddedToast": "”{{name}}” lades till under ”{{category}}”.",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - senast uppdaterad: {{time}}",
         "pageTitle": "Du är offline",
         "pageDescription": "Den här sidan behöver en anslutning. Så fort enheten är online igen laddas den av sig själv.",
-        "snapshot": "Ingen anslutning till servern - sparade data, endast läsning",
+        "snapshot": "Ingen anslutning till servern - sparade data",
         "unreachableBody": "Yuvomi går inte att nå just nu. Kontrollera att enheten är ansluten och att servern körs, och försök igen."
     },
     "emptyHint": {

@@ -893,6 +893,9 @@
         "itemStateChecked": "đã đánh dấu",
         "tickedSection": "Đã đánh dấu",
         "itemBackToast": "“{{name}}” đã trở lại danh sách.",
+        "tickWaiting": "Chưa gửi - đang chờ kết nối",
+        "ticksNotSaved": "Chưa được chuyển từ lần mua sắm ngoại tuyến: {{names}}. Vui lòng kiểm tra danh sách.",
+        "tickItemGone": "Một món bạn đánh dấu khi ngoại tuyến không còn trong danh sách.",
         "itemStateOpen": "chưa đánh dấu",
         "itemAddedToast": "Đã thêm \"{{name}}\" vào \"{{category}}\".",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Ngoại tuyến - cập nhật lúc: {{time}}",
         "pageTitle": "Bạn đang ngoại tuyến",
         "pageDescription": "Trang này cần kết nối. Ngay khi thiết bị trực tuyến trở lại, trang sẽ tự tải.",
-        "snapshot": "Không có kết nối tới máy chủ - dữ liệu đã lưu, chỉ đọc",
+        "snapshot": "Không có kết nối tới máy chủ - dữ liệu đã lưu",
         "unreachableBody": "Hiện không thể truy cập Yuvomi. Hãy kiểm tra thiết bị đã kết nối mạng và máy chủ đang chạy, rồi thử lại."
     },
     "shortcuts": {

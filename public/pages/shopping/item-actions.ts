@@ -7,8 +7,9 @@ import { vibrate, acknowledgeCheck } from '/utils/tactile.ts';
 import { scheduleUndoableDelete } from '/utils/undo-delete.ts';
 import { t } from '/i18n.js';
 import { isAlreadyDeleted } from '/utils/friendly-error.ts';
+import { isUnanswered, itemFingerprint, keepTick, noteTick, removeTick, removeTickOf } from '/utils/shopping-outbox.ts';
 import { shopState, state } from './state.ts';
-import { intents, pendingRemovals, settledAt, confirmRemovals, checkedOf } from './sync.ts';
+import { intents, pendingRemovals, settledAt, confirmRemovals, checkedOf, restoreWaitingIntents } from './sync.ts';
 import { readOnly } from './access.ts';
 import { renderTabs } from './views/tabs.ts';
 import { updateCheckedActions } from './bulk.ts';
@@ -62,6 +63,12 @@ export async function toggleShoppingItem(id: number, checked: boolean | number, 
   const shownTicked = Boolean(item && checkedOf(item));
   const seq = ++shopState._checkSeq;
   intents.set(id, { value: newVal, seq, listId, delta });
+  // VOR DER ANFRAGE NOTIERT (utils/shopping-outbox.ts): bleibt die Antwort aus,
+  // geht der Tipp spaeter hinaus. Mit weiteren Feldern (`extra`) nicht - Menge und
+  // Kategorie blind nachzutragen, ueberschriebe eine fremde Aenderung.
+  const tick = item && listId != null && !extra
+    ? noteTick({ item: id, list: listId, value: newVal, seen: itemFingerprint(item), at: Date.now(), user: state.currentUserId })
+    : null;
   // HAPTIK IM MOMENT DES TIPPS (Critique 2026-10-05, R16). Sie stand nach der
   // Serverantwort: die Zeile wechselte sofort, das Vibrieren kam mit der
   // Leitung hinterher. Die Zeile ist optimistisch, also ist es ihre Quittung auch.
@@ -89,6 +96,8 @@ export async function toggleShoppingItem(id: number, checked: boolean | number, 
 
   try {
     const antwort = await api.patch(`/shopping/items/${id}`, { ...extra, is_checked: newVal });
+    if (tick) removeTick(tick);
+    else if (intents.get(id)?.seq === seq) removeTickOf(id, state.currentUserId);
     acknowledgeOwnChange(antwort);
     // BEWUSST OHNE AUFRAEUMEN. Die Absicht faellt erst, wenn eine Ladeantwort
     // den Wert traegt (`settleIntents`) - der Erfolg allein beweist der Zeile
@@ -122,6 +131,17 @@ export async function toggleShoppingItem(id: number, checked: boolean | number, 
     // Haushalt dasselbe getan hat. Dann steht die Zeile richtig, aber der
     // EIGENE Schreibvorgang ist trotzdem gescheitert und gehoert gemeldet.
     const intent = intents.get(id);
+    // KEINE ANTWORT IST KEINE ABLEHNUNG: die Absicht bleibt, die Zeile sagt, dass
+    // sie wartet. Ebenso bei einer abgelaufenen Sitzung - der Tipp gehoert
+    // weiter dem, der ihn gemacht hat, und wartet auf seine Anmeldung.
+    if (tick && (isUnanswered(err) || (err as { status?: number }).status === 401)) {
+      keepTick(tick);
+      if (intent?.seq === seq) intent.waits = true;
+      const current = state.items.find((i) => i.id === id);
+      if (current) updateItemRow(container, current);
+      return undefined;
+    }
+    if (tick) removeTick(tick);
     if (intent && intent.seq !== seq) return;
     if (intent) {
       // DIE ABSICHT FAELLT, mehr passiert nicht. Was die Zeile danach zeigt,
@@ -132,6 +152,8 @@ export async function toggleShoppingItem(id: number, checked: boolean | number, 
       // Der Zaehler nimmt GENAU die Buchung zurueck, die das Setzen gemacht
       // hat - deshalb liegt sie in der Absicht und wird nicht neu berechnet.
       updateListCounter(intent.listId, 0, -intent.delta);
+      // Ein frueherer Tipp dieser Zeile wartet noch (nur bei `extra` moeglich).
+      if (intent.listId != null) updateListCounter(intent.listId, 0, restoreWaitingIntents(intent.listId));
       const current = state.items.find((i) => i.id === id);
       if (current) {
         updateItemRow(container, current);
@@ -234,6 +256,7 @@ export function deleteItemUndoable(id: number, container: HTMLElement) {
       // sie liegen - ein Zuruecknehmen im Undo-Fenster braucht sie, damit die
       // wiederhergestellte Zeile zeigt, was der Server inzwischen hat.
       intents.delete(id);
+      removeTickOf(id, state.currentUserId);
       // Der Stand der Seite war veraltet, also holt sie den frischen - still,
       // und erst NACH `confirmRemovals`: die Antwort beginnt dann nach der
       // Bestaetigung und gilt als Wahrheit des Servers, auch fuer den Zaehler.

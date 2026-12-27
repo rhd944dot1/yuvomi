@@ -5,13 +5,15 @@
 import { api } from '/api.js';
 import { startLiveFeed } from '/utils/live-feed.ts';
 import { createPageController } from '/utils/page-lifecycle.ts';
+import { sendWaitingTicks, TICKS_SENT_EVENT } from '/utils/shopping-ticks.ts';
+import type { TickOutcome } from '/utils/shopping-ticks.ts';
 import { shopState, state } from './state.ts';
-import { clearItems } from './sync.ts';
+import { clearItems, intents, settledAt } from './sync.ts';
 import { renderTabs } from './views/tabs.ts';
 import { updateCheckedActions } from './bulk.ts';
 import { renderListContent } from './views/list.ts';
 import { placeOrHold, updateItemRow, updateItemsList } from './views/placement.ts';
-import { loadLists, loadItems, switchList } from './data.ts';
+import { loadLists, loadItems, switchList, updateListCounter } from './data.ts';
 import type { ShoppingItem } from './types.ts';
 
 // --------------------------------------------------------
@@ -167,6 +169,27 @@ export async function refreshFromFeed(container: HTMLElement, listId: number | n
 }
 
 /**
+ * Was der Abgleich ueber wartende Haken entschieden hat, in den Stand der Seite
+ * uebernehmen: angekommen heisst Serverstand, sonst faellt die Absicht samt ihrer
+ * Buchung und die Zeile zeigt wieder, was der Server hat.
+ */
+export function applyTickOutcomes(container: HTMLElement, outcomes: TickOutcome[]) {
+  for (const { item: id, value, saved } of outcomes) {
+    const intent = intents.get(id);
+    intents.delete(id);
+    if (saved) settledAt.set(id, shopState._loadSeq);
+    else if (intent) updateListCounter(intent.listId, 0, -intent.delta);
+    const item = state.items.find((i) => i.id === id);
+    if (!item) continue;
+    if (saved) item.is_checked = value;
+    updateItemRow(container, item);
+    placeOrHold(container, id);
+  }
+  renderTabs(container);
+  updateCheckedActions(container);
+}
+
+/**
  * Die Live-Aktualisierung eines Seitenaufbaus verdrahten. Alles haengt am
  * Signal DIESES Aufbaus (#976-Muster): der naechste Aufbau bricht den vorigen
  * ab, und das Router-Signal reisst beide beim Verlassen der Seite mit.
@@ -207,13 +230,25 @@ export function wireLiveUpdates(container: HTMLElement, routeSignal: AbortSignal
   };
 
   const feed = startLiveFeed({
-    fetchVersions: async () => (await api.get('/shopping/versions')).data ?? [],
+    fetchVersions: async () => {
+      const { data } = await api.get('/shopping/versions');
+      // DIE ABFRAGE KAM DURCH, also ist der Server da - ein besseres Zeichen als
+      // `online`, das im WLAN ohne Heimserver genauso kommt.
+      void sendWaitingTicks(state.currentUserId);
+      return data ?? [];
+    },
     onChange: request,
     signal,
     intervalMs: LIVE_POLL_MS,
   });
   shopState._liveFeed = feed;
   signal.addEventListener('abort', () => { if (shopState._liveFeed === feed) shopState._liveFeed = null; });
+
+  // Wartende Haken sind entschieden - von hier oder von der Shell angestossen.
+  window.addEventListener(TICKS_SENT_EVENT, (event) => {
+    applyTickOutcomes(container, (event as CustomEvent<TickOutcome[]>).detail);
+    if (state.activeListId != null) request(state.activeListId);
+  }, { signal });
 
   // Die erste Abfrage setzt die Marken; sie laeuft neben dem Laden der Seite.
   feed.poll();

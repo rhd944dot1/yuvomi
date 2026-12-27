@@ -893,6 +893,9 @@
         "itemStateChecked": "afgevinkt",
         "tickedSection": "Afgevinkt",
         "itemBackToast": "„{{name}}” staat weer op de lijst.",
+        "tickWaiting": "Nog niet verzonden - wacht op verbinding",
+        "ticksNotSaved": "Niet overgenomen van je boodschappen offline: {{names}}. Controleer de lijst.",
+        "tickItemGone": "Iets dat je offline hebt afgevinkt, staat niet meer op de lijst.",
         "itemStateOpen": "niet afgevinkt",
         "itemAddedToast": "\"{{name}}\" toegevoegd onder \"{{category}}\".",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - stand: {{time}}",
         "pageTitle": "Je bent offline",
         "pageDescription": "Deze pagina heeft een verbinding nodig. Zodra je apparaat weer online is, laadt ze vanzelf.",
-        "snapshot": "Geen verbinding met de server - opgeslagen gegevens, alleen-lezen",
+        "snapshot": "Geen verbinding met de server - opgeslagen gegevens",
         "unreachableBody": "Yuvomi is nu niet bereikbaar. Controleer of je apparaat online is en de server draait, en probeer het opnieuw."
     },
     "shortcuts": {

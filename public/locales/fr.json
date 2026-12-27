@@ -893,6 +893,9 @@
         "itemStateChecked": "coché",
         "tickedSection": "Cochés",
         "itemBackToast": "« {{name}} » est de nouveau sur la liste.",
+        "tickWaiting": "Pas encore envoyé - en attente de connexion",
+        "ticksNotSaved": "Non repris de tes courses hors ligne : {{names}}. Vérifie la liste.",
+        "tickItemGone": "Un article coché hors ligne n'est plus sur la liste.",
         "itemStateOpen": "non coché",
         "itemAddedToast": "« {{name}} » ajouté dans « {{category}} ».",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Hors ligne - état : {{time}}",
         "pageTitle": "Tu es hors ligne",
         "pageDescription": "Cette page a besoin d’une connexion. Dès que ton appareil est de nouveau en ligne, elle se charge toute seule.",
-        "snapshot": "Pas de connexion au serveur - données enregistrées, lecture seule",
+        "snapshot": "Pas de connexion au serveur - données enregistrées",
         "unreachableBody": "Yuvomi est injoignable pour le moment. Vérifie que ton appareil est connecté et que le serveur fonctionne, puis réessaie."
     },
     "emptyHint": {

@@ -10,6 +10,7 @@ import { setHouseholdSize, setOtherReaders, clearHouseholdSize } from '/utils/ho
 import { setInitialsRoster, clearInitialsRoster } from '/utils/initials.ts';
 import { forgetLayoutHint } from '/utils/dashboard-layout-hint.ts';
 import { forgetParkedSteps } from '/utils/pantry-outbox.ts';
+import { forgetWaitingTicks } from '/utils/shopping-outbox.ts';
 import { adoptDeviceChoices, dropDeviceChoices, endSessionChoices } from '/utils/account-storage.ts';
 import { t } from '/i18n.js';
 import { REFUSAL_MESSAGES } from '/utils/friendly-error.ts';
@@ -471,6 +472,8 @@ const auth = {
       forgetLayoutHint();
       // Und ein im Vorrat geparkter Schritt (#3339/3): er gehoert dieser Sitzung.
       forgetParkedSteps();
+      // Ebenso die Haken im Einkauf, die auf eine Verbindung warten.
+      forgetWaitingTicks();
       // Und die einmal wirkenden Merker der Sitzung (#3588).
       endSessionChoices();
     }

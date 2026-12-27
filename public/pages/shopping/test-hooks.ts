@@ -3,7 +3,7 @@
  */
 
 import { shopState, shopHooks, state } from './state.ts';
-import { intents, pendingRemovals, settledAt, _appliedLoad, _loadsInFlight, clearItems, checkedOf, heldRows } from './sync.ts';
+import { intents, pendingRemovals, settledAt, _appliedLoad, _loadsInFlight, clearItems, checkedOf, heldRows, dropWaitingIntents } from './sync.ts';
 import { listSections, placementOf } from './model.ts';
 import { itemPriceCents } from './prices.ts';
 import { pantryUnitWords, parseShoppingQuantity, pantryTransferPreset } from './quantity.ts';
@@ -21,7 +21,7 @@ import { itemMovedAway, loadLists, firstListStorageKey, loadItems, switchList, l
 import { openMealPlanImport } from './dialogs/meal-import.ts';
 import { itemReadMarkup, linkReadRow, listFormRow, openItemDetails } from './dialogs/item-details.ts';
 import { openDuplicateListDialog } from './dialogs/duplicate.ts';
-import { acknowledgeOwnChange, liveRefreshPlan, refreshFromFeed, wireLiveUpdates } from './live.ts';
+import { acknowledgeOwnChange, applyTickOutcomes, liveRefreshPlan, refreshFromFeed, wireLiveUpdates } from './live.ts';
 import { openStoreManager, openCategoryManager } from './dialogs/managers.ts';
 import { reloadAfterGone } from './errors.ts';
 import { openSendListDialog } from './dialogs/send.ts';
@@ -130,6 +130,8 @@ const testDoor = {
   // das Nachladen und die Verdrahtung laufen ueber den api-Stub.
   liveRefreshPlan,
   refreshFromFeed,
+  applyTickOutcomes,
+  dropWaitingIntents,
   wireLiveUpdates,
   acknowledgeOwnChange,
   getLiveFeedForTest: () => shopState._liveFeed,

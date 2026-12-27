@@ -893,6 +893,9 @@
         "itemStateChecked": "已勾選",
         "tickedSection": "已勾選",
         "itemBackToast": "「{{name}}」已回到清單。",
+        "tickWaiting": "尚未傳送 - 正在等待連線",
+        "ticksNotSaved": "離線購物時未能套用：{{names}}。請檢查清單。",
+        "tickItemGone": "你離線時勾選的某個項目已不在清單中。",
         "itemStateOpen": "未勾選",
         "itemAddedToast": "已將「{{name}}」加入「{{category}}」。",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "離線 - 資料截至：{{time}}",
         "pageTitle": "你已離線",
         "pageDescription": "此頁面需要網路連線。裝置恢復連線後會自動載入。",
-        "snapshot": "無法連線到伺服器 - 已儲存的資料，唯讀",
+        "snapshot": "無法連線到伺服器 - 已儲存的資料",
         "unreachableBody": "Yuvomi 目前無法連線。請檢查裝置是否連上網路以及伺服器是否在執行，然後重試。"
     },
     "emptyHint": {

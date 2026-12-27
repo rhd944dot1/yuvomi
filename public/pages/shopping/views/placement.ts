@@ -8,6 +8,7 @@ import { collapseOut, expandIn } from '/utils/collapse.ts';
 import { durationToken } from '/utils/motion-tokens.ts';
 import { maybeShowSwipeHint } from '/utils/swipe-row.ts';
 import { flipSnapshot, flipPlay } from '/utils/flip.ts';
+import { isTickWaiting } from '/utils/shopping-outbox.ts';
 import { t } from '/i18n.js';
 import { html, nothing } from 'lit-html';
 import { draw } from '/utils/lit-draw.ts';
@@ -264,6 +265,12 @@ export function updateItemRow(container: HTMLElement, item: ShoppingItem) {
         ? t('shopping.markUndoneLabel', { name: item.name })
         : t('shopping.markDoneLabel', { name: item.name }));
     }
+  }
+
+  // Wartet der Haken auf eine Verbindung, sagt es die Zeile - und nicht mehr,
+  // sobald er angekommen ist. Neu gezeichnet nur beim Wechsel.
+  if (Boolean(row.querySelector('[data-tick-waiting]')) !== isTickWaiting(item.id, state.currentUserId)) {
+    refreshItemName(container, item);
   }
 
   // Der Sortiergriff hängt am Erledigt-Zustand (#678): abgehaktes sortiert sich

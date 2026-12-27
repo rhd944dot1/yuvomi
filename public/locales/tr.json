@@ -893,6 +893,9 @@
         "itemStateChecked": "işaretlendi",
         "tickedSection": "İşaretlenenler",
         "itemBackToast": "„{{name}}” yeniden listede.",
+        "tickWaiting": "Henüz gönderilmedi - bağlantı bekleniyor",
+        "ticksNotSaved": "Çevrimdışı alışverişinden aktarılmadı: {{names}}. Lütfen listeyi kontrol et.",
+        "tickItemGone": "Çevrimdışıyken işaretlediğin bir şey artık listede değil.",
         "itemStateOpen": "işaretlenmedi",
         "itemAddedToast": "\"{{name}}\", \"{{category}}\" altına eklendi.",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Çevrimdışı - son güncelleme: {{time}}",
         "pageTitle": "Çevrimdışısın",
         "pageDescription": "Bu sayfanın bağlantıya ihtiyacı var. Cihazın yeniden çevrimiçi olunca kendiliğinden yüklenir.",
-        "snapshot": "Sunucuya bağlantı yok - kayıtlı veriler, salt okunur",
+        "snapshot": "Sunucuya bağlantı yok - kayıtlı veriler",
         "unreachableBody": "Yuvomi şu anda erişilemiyor. Cihazının ağa bağlı olduğunu ve sunucunun çalıştığını kontrol et, sonra tekrar dene."
     },
     "emptyHint": {

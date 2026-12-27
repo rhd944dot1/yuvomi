@@ -893,6 +893,9 @@
         "itemStateChecked": "已勾选",
         "tickedSection": "已勾选",
         "itemBackToast": "“{{name}}”已回到清单。",
+        "tickWaiting": "尚未发送 - 正在等待连接",
+        "ticksNotSaved": "离线购物时未能同步：{{names}}。请检查清单。",
+        "tickItemGone": "你离线时勾选的某个项目已不在清单中。",
         "itemStateOpen": "未勾选",
         "itemAddedToast": "已将“{{name}}”加入“{{category}}”。",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "离线 - 数据截至：{{time}}",
         "pageTitle": "你已离线",
         "pageDescription": "此页面需要网络连接。设备恢复在线后会自动加载。",
-        "snapshot": "无法连接到服务器 - 已保存的数据，只读",
+        "snapshot": "无法连接到服务器 - 已保存的数据",
         "unreachableBody": "Yuvomi 暂时无法访问。请检查设备是否联网以及服务器是否在运行，然后重试。"
     },
     "emptyHint": {

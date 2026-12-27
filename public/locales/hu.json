@@ -893,6 +893,9 @@
         "itemStateChecked": "kipipálva",
         "tickedSection": "Kipipálva",
         "itemBackToast": "„{{name}}” újra a listán van.",
+        "tickWaiting": "Még nincs elküldve - kapcsolatra vár",
+        "ticksNotSaved": "Az offline bevásárlásból nem került át: {{names}}. Ellenőrizd a listát.",
+        "tickItemGone": "Valami, amit offline kipipáltál, már nincs a listán.",
         "itemStateOpen": "nincs kipipálva",
         "itemAddedToast": "„{{name}}” hozzáadva ide: „{{category}}”.",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - állapot: {{time}}",
         "pageTitle": "Offline vagy",
         "pageDescription": "Ehhez az oldalhoz kapcsolat kell. Amint az eszközöd újra online, magától betöltődik.",
-        "snapshot": "Nincs kapcsolat a szerverrel - mentett állapot, csak olvasható",
+        "snapshot": "Nincs kapcsolat a szerverrel - mentett állapot",
         "unreachableBody": "A Yuvomi most nem érhető el. Ellenőrizd, hogy az eszközöd csatlakozik-e a hálózathoz, és fut-e a szerver, majd próbáld újra."
     },
     "shortcuts": {

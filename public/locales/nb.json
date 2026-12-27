@@ -893,6 +893,9 @@
         "itemStateChecked": "avkrysset",
         "tickedSection": "Avkrysset",
         "itemBackToast": "«{{name}}» er tilbake på listen.",
+        "tickWaiting": "Ikke sendt ennå - venter på tilkobling",
+        "ticksNotSaved": "Ikke overført fra handleturen uten nett: {{names}}. Sjekk listen.",
+        "tickItemGone": "Noe du krysset av uten nett, står ikke lenger på listen.",
         "itemStateOpen": "ikke avkrysset",
         "itemAddedToast": "«{{name}}» lagt til under «{{category}}».",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Uten nett - per: {{time}}",
         "pageTitle": "Du er frakoblet",
         "pageDescription": "Denne siden trenger tilkobling. Så snart enheten er tilkoblet igjen, lastes den av seg selv.",
-        "snapshot": "Ingen forbindelse til serveren - lagrede data, kun lesing",
+        "snapshot": "Ingen forbindelse til serveren - lagrede data",
         "unreachableBody": "Yuvomi kan ikke nås akkurat nå. Sjekk at enheten er tilkoblet og at serveren kjører, og prøv igjen."
     },
     "shortcuts": {

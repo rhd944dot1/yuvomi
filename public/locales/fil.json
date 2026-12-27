@@ -912,6 +912,9 @@
         "itemStateChecked": "naka-check",
         "tickedSection": "Mga naka-check",
         "itemBackToast": "Nasa listahan na ulit ang \"{{name}}\".",
+        "tickWaiting": "Hindi pa naipapadala - naghihintay ng koneksyon",
+        "ticksNotSaved": "Hindi nailipat mula sa offline mong pamimili: {{names}}. Pakisuri ang listahan.",
+        "tickItemGone": "Wala na sa listahan ang isang bagay na minarkahan mo habang offline.",
         "itemStateOpen": "hindi pa naka-check",
         "itemAddedToast": "Naidagdag ang \"{{name}}\" sa \"{{category}}\".",
         "moveReturned": {
@@ -4200,7 +4203,7 @@
         "staleData": "Offline - noong: {{time}}",
         "pageTitle": "Offline ka",
         "pageDescription": "Kailangan ng koneksyon ang pahinang ito. Kapag online na ulit ang device mo, kusa itong maglo-load.",
-        "snapshot": "Walang koneksyon sa server - naka-save na data, pagbasa lang",
+        "snapshot": "Walang koneksyon sa server - naka-save na data",
         "unreachableBody": "Hindi maabot ang Yuvomi sa ngayon. Tingnan kung online ang device mo at tumatakbo ang server, saka subukang muli."
     },
     "emptyHint": {

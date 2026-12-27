@@ -3219,7 +3219,10 @@ const FAQ_CLAIMS = [
       return !!list && ['/calendar', '/tasks', '/shopping', '/contacts', '/dashboard'].every((p) => list[1].includes(`'${p}'`));
     },
     what: 'Read-only-Cache der fuenf Module (public/sw.js API_CACHE_WHITELIST)' },
-  { where: 'long_a6', says: { en: /ticking something off while offline is refused with a note/, de: /Abhaken ohne Netz lehnt Yuvomi mit einem Hinweis ab/ },
+  { where: 'long_a6', says: { en: /the ticks wait on your phone and are sent once the server answers/, de: /Die Haken warten auf dem Handy und werden gesendet, sobald der Server antwortet/ },
+    holds: (/** @type {any} */ s) => /noteTick\(/.test(s.shoppingActions) && /sendWaitingTicks\(/.test(s.shellOffline),
+    what: 'wartende Haken (public/utils/shopping-outbox.ts noteTick, gesendet aus public/shell/router/offline.ts)' },
+  { where: 'long_a6', says: { en: /Any other change needs a connection and is refused with a note/, de: /Jede andere Änderung braucht eine Verbindung und wird mit einem Hinweis abgelehnt/ },
     holds: (s) => /err[\s)]*\?\.status === 0\) return 'common\.errorOfflineMutation'/.test(s.friendlyErrorModule),
     what: 'Offline-Hinweis bei Aenderungen (public/utils/friendly-error.ts common.errorOfflineMutation)' },
   { where: 'long_a7', says: { en: /It is not a CalDAV server itself/, de: /Ein CalDAV-Server ist es selbst aber nicht/ },
@@ -3271,6 +3274,8 @@ function faqSources() {
     manifest: src('public/manifest.json'),
     sw: src('public/sw.js'),
     friendlyErrorModule: appSourceAsJs('utils/friendly-error.ts'), // ohne Typen und Casts
+    shoppingActions: src('public/pages/shopping/item-actions.ts'),
+    shellOffline: src('public/shell/router/offline.ts'),
     serverSources: serverSources(),
     caldavOutbound: has('server/services/caldav-outbound.js'),
     caldavReminders: src('server/services/caldav-reminders-sync.js'),
